@@ -1,1341 +1,677 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gowravam Sandeep Kumar | Silicon Architect & Business Strategist</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark: '#070B13',
-              card: '#0D1526',
-              cardBorder: '#1E293B',
-              cyan: '#00F0FF',
-              cyanGlow: '#00F0FF33',
-              emerald: '#10B981',
-              emeraldGlow: '#10B98133',
-              amber: '#F59E0B',
-              muted: '#94A3B8'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Fira Code', 'monospace'],
-            heading: ['Space Grotesk', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- External Stylesheet -->
-  <link rel="stylesheet" href="./style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gowravam Sandeep Kumar | Website & Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="circuit-bg text-slate-100 font-sans selection:bg-brand-cyan selection:text-black min-h-screen relative antialiased">
+<body class="intro-lock">
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+<!-- REALISTIC VIDEO / HOLOGRAPHIC INTRO OVERLAY -->
+<div id="im-intro" aria-label="System boot intro">
+  <video id="im-video" muted loop playsinline preload="auto">
+    <source src="ironman-intro.mp4" type="video/mp4">
+  </video>
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-brand-dark/85 border-b border-brand-cardBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between py-3">
-      
-      <!-- Logo / Name Title -->
-      <a href="#hero" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl p-[2px] bg-gradient-to-br from-brand-cyan to-brand-emerald shadow-md group-hover:scale-105 transition overflow-hidden">
-  <img src="https://lh3.googleusercontent.com/d/1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5" 
-       alt="G. Sandeep Kumar" 
-       class="w-full h-full rounded-[10px] object-cover object-top"
-       onerror="this.onerror=null; this.src='https://placehold.co/100x100/0D1526/00F0FF?text=GS';" />
+  <div class="im-hud-frame" aria-hidden="true">
+    <span class="c tl"></span><span class="c tr"></span>
+    <span class="c bl"></span><span class="c br"></span>
+  </div>
+
+  <div class="im-content">
+    <p class="im-status"><span class="pulse-dot"></span> || S.A.N.D.E.E.P SYSTEM BOOT ||</p>
+    <h2 id="im-typed"></h2>
+    <div class="im-bar"><span id="im-bar-fill"></span></div>
+    <p class="im-sub" id="im-sub">Tap anywhere on the screen to enter...</p>
+  </div>
+
+  <button id="im-skip" type="button">Skip Intro <i class="fa-solid fa-forward"></i></button>
 </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-heading font-bold text-base sm:text-lg tracking-tight text-white group-hover:text-brand-cyan transition">G. Sandeep Kumar</span>
-            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-cyan-950 text-brand-cyan border border-brand-cyan/40">RGUKT '28</span>
-          </div>
-          <p class="text-xs text-brand-muted hidden sm:block">Digital VLSI Enthusiast & Business Operations Strategist</p>
-        </div>
-      </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-brand-cyan transition">Dual Core</a>
-        <a href="#stats" class="hover:text-brand-cyan transition">Impact</a>
-        <a href="#skills" class="hover:text-brand-cyan transition">Matrix</a>
-        <a href="#projects" class="hover:text-brand-cyan transition">Projects</a>
-        <a href="#experience" class="hover:text-brand-cyan transition">Experience</a>
-        <a href="#honors" class="hover:text-brand-cyan transition">Honors</a>
-        <a href="#resumes" class="hover:text-brand-cyan transition">Resumes</a>
-      </nav>
+<!-- AMBIENT BLUE ARC REACTOR HUD BACKGROUND -->
+<canvas id="hud-canvas" aria-hidden="true"></canvas>
+<div class="hud-grid" aria-hidden="true"></div>
 
-      <!-- Action Button & Mobile Menu Toggle -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-cyan to-brand-emerald text-black shadow-lg hover:shadow-brand-cyan/30 hover:scale-[1.02] active:scale-95 transition">
-          <i class="fa-solid fa-paper-plane text-xs"></i> Connect
-        </a>
-        
-        <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg bg-brand-card border border-brand-cardBorder">
-          <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
-        </button>
-      </div>
+<header>
+  <i id="progress" aria-hidden="true"></i>
+  <a class="brand" href="#top">
+    <span class="logo">
+      <img src="photo.jpg" alt="GSK" data-fallback="https://lh3.googleusercontent.com/d/1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5 https://drive.google.com/thumbnail?id=1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5&amp;sz=w1000">
+    </span>
+    <span>
+      <strong>Gowravam Sandeep Kumar</strong>
+      <em>RGUKT '28</em>
+      <small>Digital VLSI &amp; Operations Strategist</small>
+    </span>
+  </a>
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+    <i class="fa-solid fa-bars"></i> Menu
+  </button>
+  <nav id="nav">
+    <a href="#about"><i class="fa-solid fa-user"></i> Overview</a>
+    <a href="#stats"><i class="fa-solid fa-chart-simple"></i> About</a>
+    <a href="#projects"><i class="fa-solid fa-microchip"></i> Projects</a>
+    <a href="#skills"><i class="fa-solid fa-layer-group"></i> Skills</a>
+    <a href="#journey"><i class="fa-solid fa-briefcase"></i> Experience</a>
+    <a href="#awards"><i class="fa-solid fa-award"></i> Honors</a>
+    <a href="#resumes"><i class="fa-solid fa-file-lines"></i> Resumes</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div>
+    <div class="sys-status">
+      <span class="pulse-dot"></span> Online &bull; B.Tech EEE (2024–2028)
     </div>
+    <ul class="badges">
+      <li><i class="fa-solid fa-microchip"></i> Digital VLSI Architect</li>
+      <li><i class="fa-solid fa-chess-knight"></i> Operations Strategist</li>
+      <li><i class="fa-solid fa-trophy"></i> INSPIRE-MANAK Awardee</li>
+    </ul>
+    <h1>Gowravam<br><span class="arc-text">Sandeep Kumar</span></h1>
+    <p class="edu">
+      <strong>B.Tech in Electrical &amp; Electronics Engineering (2024 – 2028)</strong><br>
+      Rajiv Gandhi University of Knowledge Technologies (RGUKT), Srikakulam
+    </p>
+    <p class="lead">
+      A dual-core engineer and strategist combining deep technical mastery in <strong>FPGA architecture, AMBA bus protocols, 5-stage pipelined RISC-V, and AMD Xilinx Vivado</strong> with proven leadership in <strong>operations management, academic scheduling, and stakeholder alignment</strong>.
+    </p>
+    <p class="role-line"><i class="fa-solid fa-circle-dot"></i> Currently: <strong>Research &amp; Analysis Intern</strong> at MLA Office, Palasa &amp; <strong>Student Lead Coordinator</strong>, HEC/CEC RGUKT Srikakulam.</p>
+    <p class="actions">
+      <a class="btn solid" href="#projects"><i class="fa-solid fa-rocket"></i> Explore Projects</a>
+      <a class="btn gold" href="#resumes"><i class="fa-solid fa-folder-open"></i> Dual Resumes</a>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobile-nav" class="hidden md:hidden px-4 pt-2 pb-5 bg-brand-dark/95 border-b border-brand-cardBorder space-y-2">
-      <a href="#about" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Dual Core Philosophy</a>
-      <a href="#stats" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Impact Numbers</a>
-      <a href="#skills" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Skills Matrix</a>
-      <a href="#projects" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Silicon & Ops Projects</a>
-      <a href="#experience" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Experience Timeline</a>
-      <a href="#honors" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Honors & Accolades</a>
-      <a href="#resumes" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-brand-card hover:text-brand-cyan">Dual Resumes</a>
-      <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-cyan bg-cyan-950/40 border border-brand-cyan/30 text-center">Get in Touch</a>
-    </div>
-  </header>
-
-  <!-- Global Track Switcher Floating Bar -->
-  <div class="max-w-4xl mx-auto px-4 mt-6">
-    <div class="bg-brand-card/90 backdrop-blur-md p-1.5 rounded-2xl border border-brand-cardBorder flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-2xl">
-      <span class="text-xs font-mono text-brand-muted px-3 flex items-center gap-1.5 hidden sm:flex">
-        <i class="fa-solid fa-sliders text-brand-cyan"></i> Perspective:
-      </span>
-      <div class="grid grid-cols-3 w-full sm:w-auto gap-1">
-        <button onclick="setPersonaFilter('all')" id="btn-filter-all" class="filter-persona-btn active px-3.5 py-1.5 text-xs font-semibold rounded-xl transition duration-200 bg-slate-800 text-white border border-slate-600 shadow-sm flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-cubes"></i> <span>All In One</span>
-        </button>
-        <button onclick="setPersonaFilter('vlsi')" id="btn-filter-vlsi" class="filter-persona-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl transition duration-200 text-slate-400 hover:text-brand-cyan hover:bg-slate-800/60 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-microchip text-brand-cyan"></i> <span>VLSI & Silicon</span>
-        </button>
-        <button onclick="setPersonaFilter('business')" id="btn-filter-business" class="filter-persona-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl transition duration-200 text-slate-400 hover:text-brand-emerald hover:bg-slate-800/60 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-briefcase text-brand-emerald"></i> <span>Operations & BBA</span>
-        </button>
-      </div>
-      <button onclick="copyQuickBio()" class="text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 transition hidden md:inline-flex items-center gap-1.5">
-        <i class="fa-regular fa-copy"></i> Copy Short Bio
-      </button>
-    </div>
+    </p>
+    <ul class="quick">
+      <li><a href="mailto:sandeepgowravam@gmail.com"><i class="fa-solid fa-envelope"></i> sandeepgowravam@gmail.com</a></li>
+      <li><a href="tel:+916300354369"><i class="fa-solid fa-phone"></i> +91 6300354369</a></li>
+      <li><a href="https://linkedin.com/in/Sandeep-Gowravam" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
+      <li><a href="https://github.com/sandeep-gowravam" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></li>
+    </ul>
   </div>
 
-  <!-- Hero Section with Prominent Photo Display & Persona -->
-  <section id="hero" class="relative pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Photo Column -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
-          <div class="relative group">
-            <div class="absolute -inset-2 bg-gradient-to-r from-brand-cyan via-blue-600 to-brand-emerald rounded-full blur-xl opacity-75 group-hover:opacity-100 transition duration-700 animate-pulse-slow"></div>
-            
-            <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-br from-brand-cyan via-slate-700 to-brand-emerald shadow-2xl overflow-hidden">
-              <div class="w-full h-full rounded-full bg-brand-dark flex items-center justify-center overflow-hidden relative">
-                <img id="profile-display-img" 
-                     src="https://lh3.googleusercontent.com/d/1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5" 
-                     alt="Mr. Gowravam Sandeep Kumar" 
-                     class="w-full h-full object-cover object-top transition duration-500 hover:scale-105"
-                     onerror="this.onerror=null; this.src='https://placehold.co/400x400/0D1526/00F0FF?text=G.+Sandeep+Kumar';" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Connect Badges -->
-          <div class="mt-6 flex flex-wrap justify-center gap-2 max-w-sm">
-            <a href="mailto:sandeepgowravam@gmail.com" class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-cardBorder text-xs text-slate-300 hover:text-brand-cyan hover:border-brand-cyan/40 transition flex items-center gap-1.5">
-              <i class="fa-solid fa-envelope text-brand-cyan"></i> Email
-            </a>
-            <a href="tel:+916300354369" class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-cardBorder text-xs text-slate-300 hover:text-brand-emerald hover:border-brand-emerald/40 transition flex items-center gap-1.5">
-              <i class="fa-solid fa-phone text-brand-emerald"></i> +91 6300354369
-            </a>
-            <a href="https://linkedin.com/in/Sandeep-Gowravam" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-cardBorder text-xs text-slate-300 hover:text-blue-400 hover:border-blue-400/40 transition flex items-center gap-1.5">
-              <i class="fa-brands fa-linkedin text-blue-400"></i> LinkedIn
-            </a>
-            <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-cardBorder text-xs text-slate-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-location-dot text-rose-400"></i> Madanapalle & Srikakulam, AP
-            </span>
-          </div>
-
-        </div>
-
-        <!-- Info / Headline Column -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/70 border border-brand-cyan/40 text-brand-cyan">
-              <i class="fa-solid fa-microchip"></i> Digital VLSI Enthusiast
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/70 border border-brand-emerald/40 text-brand-emerald">
-              <i class="fa-solid fa-chart-line"></i> Business Administrative Student
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/60 border border-brand-amber/40 text-amber-300">
-              <i class="fa-solid fa-award"></i> 
-            </span>
-          </div>
-
-          <div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight text-white leading-tight">
-              Mr. Gowravam <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-slate-100 to-brand-emerald">Sandeep Kumar</span>
-            </h1>
-            
-            <div class="mt-3 flex items-start sm:items-center gap-2 text-slate-300 text-sm sm:text-base font-medium">
-              <i class="fa-solid fa-graduation-cap text-brand-cyan text-lg mt-0.5 sm:mt-0"></i>
-              <span>
-                <strong class="text-white">B.Tech in Electrical & Electronics Engineering (2024 – 2028)</strong>
-                <span class="block sm:inline sm:before:content-['•'] sm:before:mx-2 text-brand-muted">Rajiv Gandhi University of Knowledge Technologies (RGUKT), Srikakulam</span>
-              </span>
-            </div>
-          </div>
-
-          <p class="text-slate-300 text-base leading-relaxed">
-            A high-caliber engineer and strategist uniquely equipped with a dual core: deep technical mastery in 
-            <strong class="text-brand-cyan font-semibold">FPGA architecture, AMBA bus protocols, RISC-V, and Xilinx Vivado</strong>, 
-            blended seamlessly with tested acumen in 
-            <strong class="text-brand-emerald font-semibold">operations management, stakeholder alignment, academic program scheduling, and technology adoption</strong> 
-            proven at RGUKT Srikakulam's Higher Education Cell.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#projects" class="px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-cyan to-blue-500 text-black shadow-lg hover:shadow-brand-cyan/25 hover:scale-[1.02] active:scale-95 transition flex items-center gap-2">
-              <i class="fa-solid fa-diagram-project"></i> Explore Engineering Projects
-            </a>
-            <a href="#resumes" class="px-5 py-3 rounded-xl text-sm font-semibold bg-brand-card hover:bg-slate-800 text-white border border-brand-cardBorder hover:border-brand-emerald/60 shadow-md transition flex items-center gap-2">
-              <i class="fa-solid fa-file-invoice text-brand-emerald"></i> View Dual Resumes
-            </a>
-          </div>
-
-          <div class="pt-4 border-t border-brand-cardBorder/60 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-brand-muted">
-            <div>
-              <span class="block text-slate-400 font-mono text-[11px]">HOMETOWN</span>
-              <span class="font-semibold text-slate-200">Madanapalle, AP</span>
-            </div>
-            <div>
-              <span class="block text-slate-400 font-mono text-[11px]">UNIVERSITY</span>
-              <span class="font-semibold text-slate-200">RGUKT Srikakulam</span>
-            </div>
-            <div>
-              <span class="block text-slate-400 font-mono text-[11px]">FOUNDATION</span>
-              <span class="font-semibold text-slate-200">PUC in MPC ('22-'24)</span>
-            </div>
-            <div>
-              <span class="block text-slate-400 font-mono text-[11px]">SPECIALTY</span>
-              <span class="font-semibold text-brand-cyan">VLSI + Business</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
+  <figure class="portrait">
+    <div class="arc-ring" aria-hidden="true"></div>
+    <div class="arc-ring inner" aria-hidden="true"></div>
+    <div class="frame">
+      <span aria-hidden="true">GSK</span>
+      <img id="photo" src="photo.jpg" alt="Gowravam Sandeep Kumar" data-fallback="https://lh3.googleusercontent.com/d/1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5 https://drive.google.com/thumbnail?id=1g5mexicyAiFdfhutKV5GnV-2FXTOdv-5&amp;sz=w1000">
     </div>
-  </section>
+    <figcaption><i class="fa-solid fa-location-dot"></i> Madanapalle &amp; Srikakulam, AP</figcaption>
+  </figure>
 
-  <!-- Impact Stats Counter Bar -->
-  <section id="stats" class="py-8 bg-brand-card/40 border-y border-brand-cardBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        
-        <div class="bg-brand-card/80 p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/40 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-3xl sm:text-4xl font-extrabold font-mono text-brand-cyan">7+<span class="text-lg text-slate-400"></span></span>
-            <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan">
-              <i class="fa-solid fa-bolt"></i>
-            </div>
-          </div>
-          <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-200">EDA Tool Expert</p>
-          <p class="text-[11px] text-brand-muted">Expertised in Handling 7+ Engineering EDA Tools Electrical & Electronics Tools</p>
-        </div>
+  <dl class="facts">
+    <div><dt>ORIGIN</dt><dd>Madanapalle, AP</dd></div>
+    <div><dt>UNIVERSITY</dt><dd>RGUKT Srikakulam</dd></div>
+    <div><dt>PROGRAM</dt><dd>B.Tech in EEE ('24–'28)</dd></div>
+    <div><dt>SPECIALTY</dt><dd>VLSI + Operations</dd></div>
+  </dl>
+</section>
 
-        <div class="bg-brand-card/80 p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/40 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-3xl sm:text-4xl font-extrabold font-mono text-brand-cyan">8+</span>
-            <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan">
-              <i class="fa-solid fa-network-wired"></i>
-            </div>
-          </div>
-          <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-200">Expert in Hardware Protocols</p>
-          <p class="text-[11px] text-brand-muted">AMBA (AXI/AHB/APB), RISC-V, I2C, SPI, UART</p>
-        </div>
+<ul class="stats" id="stats">
+  <li><i class="fa-solid fa-screwdriver-wrench stat-icon"></i><b data-n="7+">7+</b><span><strong>EDA &amp; Sim Toolchains</strong>Vivado, ModelSim, Multisim, MATLAB, LTspice, RARS, EMU8086</span></li>
+  <li><i class="fa-solid fa-network-wired stat-icon"></i><b data-n="8+">8+</b><span><strong>Hardware Protocols</strong>AMBA (AXI/AHB/APB/ASB), RISC-V, I2C, SPI, UART, Flash, SRAM</span></li>
+  <li><i class="fa-solid fa-users-gear stat-icon"></i><b data-n="4000+">4000+</b><span><strong>Candidates Coordinated</strong>Via RGUKT Higher Education Cell, CEC &amp; Placement Cell</span></li>
+  <li><i class="fa-solid fa-medal stat-icon"></i><b data-n="5+">5+</b><span><strong>National &amp; State Accolades</strong>INSPIRE-MANAK, IISc CeNSE, NMMS Rank 1, IIIT Nagpur</span></li>
+</ul>
 
-        <div class="bg-brand-card/80 p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-emerald/40 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-3xl sm:text-4xl font-extrabold font-mono text-brand-emerald">4000+</span>
-            <div class="w-10 h-10 rounded-xl bg-emerald-950 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald">
-              <i class="fa-solid fa-users-gear"></i>
-            </div>
-          </div>
-          <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-200">Students & Candidates Coordinated</p>
-          <p class="text-[11px] text-brand-muted">Through RGUKT Higher Education Cell & Placement Cell</p>
-        </div>
+<div class="ribbon" aria-hidden="true">
+  <ul>
+    <li>Verilog HDL</li><li>SystemVerilog</li><li>VHDL</li><li>AMD Vivado</li><li>AMBA AXI / AHB / APB / ASB</li><li>RISC-V 5-Stage Pipeline</li><li>FPGA Prototyping</li><li>Static Timing Analysis</li><li>MATLAB &amp; Simulink</li><li>Python &amp; Streamlit</li><li>Operations Strategy</li>
+    <li>Verilog HDL</li><li>SystemVerilog</li><li>VHDL</li><li>AMD Vivado</li><li>AMBA AXI / AHB / APB / ASB</li><li>RISC-V 5-Stage Pipeline</li><li>FPGA Prototyping</li><li>Static Timing Analysis</li><li>MATLAB &amp; Simulink</li><li>Python &amp; Streamlit</li><li>Operations Strategy</li>
+  </ul>
+</div>
 
-        <div class="bg-brand-card/80 p-5 rounded-2xl border border-amber-400/40 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-3xl sm:text-4xl font-extrabold font-mono text-amber-400">5+</span>
-            <div class="w-10 h-10 rounded-xl bg-amber-950 border border-amber-400/30 flex items-center justify-center text-amber-400">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-          </div>
-          <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-200">National & State Accolades</p>
-          <p class="text-[11px] text-brand-muted">INSPIRE-MANAK, IISc CeNSE, NMMS Rank 1</p>
-        </div>
-
-      </div>
+<section id="about">
+  <div class="sec-head"><span>01 &mdash; OVERVIEW</span><h2>About Me</h2></div>
+  <p class="intro">An electrical engineering student who designs silicon architectures and builds systems that run on time.</p>
+  <div class="about box">
+    <div class="tabs" role="tablist" aria-label="About me">
+      <button type="button" role="tab" id="tab-story" aria-controls="about-story" aria-selected="true"><i class="fa-solid fa-fingerprint"></i> My Story</button>
+      <button type="button" role="tab" id="tab-eng" aria-controls="about-eng" aria-selected="false"><i class="fa-solid fa-microchip"></i> As an Engineer</button>
+      <button type="button" role="tab" id="tab-lead" aria-controls="about-lead" aria-selected="false"><i class="fa-solid fa-sitemap"></i> As an Organiser</button>
+      <button type="button" role="tab" id="tab-next" aria-controls="about-next" aria-selected="false"><i class="fa-solid fa-compass"></i> Looking Ahead</button>
     </div>
-  </section>
-
-  <!-- Dual-Core Philosophy: Side-by-Side Breakdown -->
-  <section id="about" class="py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-mono font-bold tracking-widest uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-          The Dual-Core Advantage
-        </span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-heading font-bold text-white">
-          Silicon Precision Meets Operational Leadership
-        </h2>
-        <p class="mt-3 text-brand-muted text-sm sm:text-base">
-          Most engineers stay locked inside simulation tools, while most administrators lack technical depth. 
-          Gowravam Sandeep Kumar bridges both realms with disciplined execution.
-        </p>
+    <div>
+      <div role="tabpanel" id="about-story" aria-labelledby="tab-story">
+        <p>I am originally from Madanapalle, Andhra Pradesh. I completed my Pre-University Course in MPC (2022–2024) at RGUKT Srikakulam, and am currently pursuing a B.Tech in Electrical and Electronics Engineering (2024–2028).</p>
+        <p>Early recognition laid the foundation: District 1st Rank in the NMMS Scholarship Test (2020), 2nd Rank in the district-level INSPIRE-MANAK Award (2020–21), and three-time Certificate of Appreciation recipient from the Kaundinya Educational Trust.</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Pillar 1: Silicon & VLSI Engineering -->
-        <div class="bg-gradient-to-b from-brand-card to-slate-950 p-8 rounded-3xl border border-cyan-500/30 hover:border-brand-cyan transition relative overflow-hidden group shadow-xl">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-bl-full blur-xl group-hover:bg-cyan-500/20 transition"></div>
-          
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-cyan-950 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan text-2xl shadow-inner">
-              <i class="fa-solid fa-microchip"></i>
-            </div>
-            <div>
-              <span class="text-xs font-mono text-brand-cyan">PILLAR 01 // HARDWARE</span>
-              <h3 class="text-xl font-heading font-bold text-white">The Silicon & FPGA Architect</h3>
-            </div>
-          </div>
-
-          <p class="text-slate-300 text-sm leading-relaxed mb-6">
-            Passionate about transforming mathematical and algorithmic concepts into silicon reality. Experienced in HDL modeling, functional verification, timing closure constraints, and high-frequency digital memory architectures.
-          </p>
-
-          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-cyan mt-1"></i>
-              <span><strong>SoC Interconnects:</strong> Real-time FPGA AMBA bus protocol (AXI, AHB, APB) synthesis in Vivado.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-cyan mt-1"></i>
-              <span><strong>Memory Design:</strong> 1GB RAM addressing path optimization & wordline control logic at 100 MHz.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-cyan mt-1"></i>
-              <span><strong>Interchip Communication:</strong> Signal integrity and high-speed data transfer validation at IIT Jodhpur.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-cyan mt-1"></i>
-              <span><strong>Hardware Teaching:</strong> VLSI mentor at Ugyan Edutech translating semiconductor physics into hands-on labs.</span>
-            </li>
-          </ul>
-
-          <div class="mt-8 pt-6 border-t border-brand-cardBorder/60 flex flex-wrap gap-2 font-mono text-[11px]">
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-cyan-300">Xilinx Vivado</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-cyan-300">Verilog HDL</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-cyan-300">RISC-V</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-cyan-300">Multisim & LTSpice</span>
-          </div>
-        </div>
-
-        <!-- Pillar 2: Business & Operations Management -->
-        <div class="bg-gradient-to-b from-brand-card to-slate-950 p-8 rounded-3xl border border-emerald-500/30 hover:border-brand-emerald transition relative overflow-hidden group shadow-xl">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-bl-full blur-xl group-hover:bg-emerald-500/20 transition"></div>
-          
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-950 border border-brand-emerald/40 flex items-center justify-center text-brand-emerald text-2xl shadow-inner">
-              <i class="fa-solid fa-chart-pie"></i>
-            </div>
-            <div>
-              <span class="text-xs font-mono text-brand-emerald">PILLAR 02 // OPERATIONS</span>
-              <h3 class="text-xl font-heading font-bold text-white">The Operations & Business Leader</h3>
-            </div>
-          </div>
-
-          <p class="text-slate-300 text-sm leading-relaxed mb-6">
-            Proven program builder with a track record of institutional problem-solving. At RGUKT Srikakulam, transformed student exam training through structural planning, external tie-ups, and technology adoption.
-          </p>
-
-          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-emerald mt-1"></i>
-              <span><strong>RGUKT Higher Education Cell:</strong> Architected student preparation pipelines for higher studies & competitive exams.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-emerald mt-1"></i>
-              <span><strong>Stakeholder & Vendor Liaison:</strong> Coordinated directly with external coaching academies and institutional partners.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-emerald mt-1"></i>
-              <span><strong>Large-scale Logistics:</strong> Organized university examinations, timetable distribution, and on-ground execution.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-check text-brand-emerald mt-1"></i>
-              <span><strong>Data & Reporting:</strong> Advanced Excel analytics, SWOT frameworks, and structured executive presentations.</span>
-            </li>
-          </ul>
-
-          <div class="mt-8 pt-6 border-t border-brand-cardBorder/60 flex flex-wrap gap-2 font-mono text-[11px]">
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-emerald-300">Process Improvement</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-emerald-300">Advanced Excel</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-emerald-300">Vendor Management</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-emerald-300">Storytelling PPT</span>
-          </div>
-        </div>
-
+      <div role="tabpanel" id="about-eng" aria-labelledby="tab-eng" hidden>
+        <p>Digital VLSI, RTL architecture, and FPGA design are my core technical strengths. I write synthesizable Verilog HDL, VHDL, and SystemVerilog using AMD/Xilinx Vivado, NI Multisim, MATLAB/Simulink, ModelSim, LTspice, RARS, and EMU8086.</p>
+        <p>My portfolio covers AMBA bus interconnects, a 1 GiB byte-addressable RAM architecture, a Parametric Non-Volatile Flash Memory Controller, a 5-stage pipelined RISC-V processor with hazard detection, an FPGA image processing accelerator, a modular watchdog timer, and a Python/Streamlit AI Assistant for Electrical Engineers.</p>
       </div>
-
-    </div>
-  </section>
-
-  <!-- Interactive Skills Matrix -->
-  <section id="skills" class="py-16 bg-brand-card/30 border-y border-brand-cardBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-xs font-mono uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-            Competency Grid
-          </span>
-          <h2 class="mt-2 text-3xl font-heading font-bold text-white">Interactive Skills Matrix</h2>
-          <p class="text-brand-muted text-sm">Filter across hardware protocols, simulation suites, and managerial operations.</p>
-        </div>
-
-        <!-- Filter Buttons for Skills -->
-        <div class="flex flex-wrap gap-1.5 p-1 bg-brand-dark rounded-xl border border-brand-cardBorder">
-          <button onclick="filterSkills('all')" class="skill-tab active px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-slate-800" data-category="all">All</button>
-          <button onclick="filterSkills('vlsi')" class="skill-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-brand-cyan" data-category="vlsi">VLSI & Hardware</button>
-          <button onclick="filterSkills('eda')" class="skill-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-brand-cyan" data-category="eda">EDA Tools</button>
-          <button onclick="filterSkills('prog')" class="skill-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-brand-cyan" data-category="prog">Languages & Scripts</button>
-          <button onclick="filterSkills('ops')" class="skill-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-brand-emerald" data-category="ops">Operations & BBA</button>
-          <button onclick="filterSkills('lead')" class="skill-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-brand-emerald" data-category="lead">Leadership & Strategy</button>
-        </div>
+      <div role="tabpanel" id="about-lead" aria-labelledby="tab-lead" hidden>
+        <p>As Student Lead Coordinator for the Higher Education Cell (HEC) and Competitive Exam Cell (CEC) at RGUKT Srikakulam since July 2024, I oversee student coordinators, GATE study room allocations, partner collaborations, and online assessments hosted at <strong>hec-cec.vercel.app</strong>.</p>
+        <p>I previously served as a Placement Cell Trainee coordinating campus recruitment drives and corporate HR communication, mentored cohorts in digital design at Ugyan Edutech, and currently work as a Research &amp; Analysis Intern at the MLA Office, Palasa.</p>
       </div>
-
-      <!-- Skills Cards Grid -->
-      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        
-        <!-- VLSI & Protocols -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/50 shadow-md" data-category="vlsi">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-cyan font-semibold">PROTOCOLS & INTERCONNECTS</span>
-            <i class="fa-solid fa-network-wired text-brand-cyan"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">AMBA & Embedded Buses</h4>
-          <p class="text-xs text-brand-muted mb-4">Hands-on specification modeling, bus master/slave transactions, and low latency interfaces.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">AXI / AHB / APB</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">RISC-V</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">I2C</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">UART</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">SPI</span>
-          </div>
-        </div>
-
-        <!-- EDA Tools -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/50 shadow-md" data-category="eda">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-cyan font-semibold">EDA & SIMULATION SUITE</span>
-            <i class="fa-solid fa-microchip text-brand-cyan"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Digital & Analog EDA</h4>
-          <p class="text-xs text-brand-muted mb-4">Synthesis, functional testbenches, schematic capture, and circuit waveform debug.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">Xilinx Vivado</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">Multisim</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">MATLAB & Simulink</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">LT Spice</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">EDA Playground</span>
-          </div>
-        </div>
-
-        <!-- Programming Languages -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/50 shadow-md" data-category="prog">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-cyan font-semibold">CODING & HARDWARE SYNTHESIS</span>
-            <i class="fa-solid fa-terminal text-brand-cyan"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">HDLs & Core Languages</h4>
-          <p class="text-xs text-brand-muted mb-4">Verilog register-transfer logic, object oriented systems, and automation scripts.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">Verilog HDL</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">C / C++ (OOP)</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">Python (Data)</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800">Shell Scripting</span>
-          </div>
-        </div>
-
-        <!-- Operations & BBA -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-emerald/50 shadow-md" data-category="ops">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-emerald font-semibold">OPERATIONS & LOGISTICS</span>
-            <i class="fa-solid fa-calendar-check text-brand-emerald"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Program & Exam Management</h4>
-          <p class="text-xs text-brand-muted mb-4">Hands-on university execution, invigilation coordination, scheduling, and resources.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Exam Scheduling</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Stakeholder Liaising</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Process Improvement</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Resource Allocation</span>
-          </div>
-        </div>
-
-        <!-- Strategy & Growth -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-emerald/50 shadow-md" data-category="lead">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-emerald font-semibold">STRATEGY & ANALYSIS</span>
-            <i class="fa-solid fa-chart-line text-brand-emerald"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Business & Market Analysis</h4>
-          <p class="text-xs text-brand-muted mb-4">Framework-driven organizational planning, competitor assessment, and commercial metrics.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">SWOT Analysis</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Strategic Thinking</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Market Research</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Budgeting Basics</span>
-          </div>
-        </div>
-
-        <!-- Productivity & Storytelling -->
-        <div class="skill-card fade-transition bg-brand-card p-5 rounded-2xl border border-brand-cardBorder hover:border-brand-emerald/50 shadow-md" data-category="ops">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-brand-emerald font-semibold">DATA & PRODUCTIVITY</span>
-            <i class="fa-solid fa-file-excel text-brand-emerald"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Advanced Analytics & Comms</h4>
-          <p class="text-xs text-brand-muted mb-4">Turning raw operational records into actionable executive presentations and reports.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Advanced Excel (Pivots)</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">PPT Storytelling</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">XMind Planning</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800">Google Workspace</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Featured Projects & Engineering Milestones -->
-  <section id="projects" class="py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-        <div>
-          <span class="text-xs font-mono uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-            Portfolio Showcase
-          </span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-heading font-bold text-white">Featured Projects & Milestones</h2>
-          <p class="text-brand-muted text-sm mt-1">Silicon architecture, high-frequency timing closure, and enterprise operations.</p>
-        </div>
-        <span class="text-xs font-mono text-brand-muted mt-2 md:mt-0">Click any project to inspect deep technical specifications</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Project 1: Real-Time FPGA AMBA Protocol -->
-        <div class="project-card fade-transition bg-brand-card rounded-3xl border border-cyan-500/30 p-7 hover:border-brand-cyan transition shadow-xl flex flex-col justify-between" data-persona="vlsi">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-950 text-brand-cyan border border-brand-cyan/30">
-                <i class="fa-solid fa-microchip mr-1"></i> VLSI System Design
-              </span>
-              <span class="text-xs font-mono text-slate-400">Vivado • Verilog HDL</span>
-            </div>
-
-            <h3 class="text-xl font-heading font-bold text-white group-hover:text-brand-cyan transition">
-              Real-Time FPGA-Based AMBA Protocol Development
-            </h3>
-
-            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
-              Designed and implemented an Advanced Microcontroller Bus Architecture (AMBA) protocol suite tailored for real-time FPGA operation. Built and functionally verified high-performance bus interfaces (AXI, AHB, APB) ensuring deterministic, low-latency communication between on-chip Intellectual Property (IP) blocks.
-            </p>
-
-            <div class="mt-5 space-y-2 text-xs text-slate-300">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-cyan text-xs"></i>
-                <span>Enforced rigorous timing closure constraints and synthesis optimization in AMD Xilinx Vivado.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-cyan text-xs"></i>
-                <span>Eliminated bus contention and verified multi-master arbitration logic with custom testbenches.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-brand-cardBorder flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">AXI / AHB / APB</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">SoC Interconnect</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">FPGA Logic</span>
-            </div>
-            <button onclick="openProjectModal('amba')" class="text-xs font-semibold text-brand-cyan hover:underline flex items-center gap-1">
-              Specs & Waves <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 2: High-Performance 1GB RAM Architecture -->
-        <div class="project-card fade-transition bg-brand-card rounded-3xl border border-cyan-500/30 p-7 hover:border-brand-cyan transition shadow-xl flex flex-col justify-between" data-persona="vlsi">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-950 text-brand-cyan border border-brand-cyan/30">
-                <i class="fa-solid fa-memory mr-1"></i> High-Speed Memory
-              </span>
-              <span class="text-xs font-mono text-slate-400">100 MHz Clock • HDL</span>
-            </div>
-
-            <h3 class="text-xl font-heading font-bold text-white group-hover:text-brand-cyan transition">
-              High-Performance 1GB RAM Architecture (100 MHz Clock)
-            </h3>
-
-            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
-              Designed, modeled, and verified a high-speed, high-density 1 Gigabyte RAM architecture engineered to run at a continuous 100 MHz clock frequency. Designed memory array control logic, streamlined wordline/bitline addressing pathways, and executed comprehensive functional test suites.
-            </p>
-
-            <div class="mt-5 space-y-2 text-xs text-slate-300">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-cyan text-xs"></i>
-                <span>Guaranteed robust signal integrity and zero-error read/write cycle execution under rapid cycling.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-cyan text-xs"></i>
-                <span>Managed critical setup and hold timing windows for high-speed deterministic microprocessor access.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-brand-cardBorder flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">Memory Matrix</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">Addressing Logic</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-cyan-300">Timing Verification</span>
-            </div>
-            <button onclick="openProjectModal('ram')" class="text-xs font-semibold text-brand-cyan hover:underline flex items-center gap-1">
-              Architecture Specs <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 3: Special Project - Chip Communication Design (IIT Jodhpur) -->
-        <div class="project-card fade-transition bg-brand-card rounded-3xl border border-blue-500/30 p-7 hover:border-blue-400 transition shadow-xl flex flex-col justify-between" data-persona="vlsi">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-blue-950 text-blue-300 border border-blue-500/30">
-                <i class="fa-solid fa-flask mr-1"></i> Research Internship
-              </span>
-              <span class="text-xs font-mono text-slate-400">IIT Jodhpur • Apr-May '26</span>
-            </div>
-
-            <h3 class="text-xl font-heading font-bold text-white group-hover:text-blue-400 transition">
-              Robust Interchip Communication & Synchronization Interface
-            </h3>
-
-            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
-              Researched and implemented high-speed interchip communication protocols during special project tenure at IIT Jodhpur. Focused on physical and logical constraints of multi-chip interconnects, signal integrity optimization, and cross-chip clock synchronization.
-            </p>
-
-            <div class="mt-5 space-y-2 text-xs text-slate-300">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-blue-400 text-xs"></i>
-                <span>Simulated transmission line behavior and minimized skew across multi-channel interfaces.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-blue-400 text-xs"></i>
-                <span>Hands-on embedded VLSI validation aligned with current semiconductor research benchmarks.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-brand-cardBorder flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-blue-300">Interchip Comms</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-blue-300">Signal Integrity</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-blue-300">IIT Jodhpur</span>
-            </div>
-            <button onclick="openProjectModal('iit')" class="text-xs font-semibold text-blue-400 hover:underline flex items-center gap-1">
-              Deep Dive <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 4: Higher Education Cell Operations Platform -->
-        <div class="project-card fade-transition bg-brand-card rounded-3xl border border-emerald-500/30 p-7 hover:border-brand-emerald transition shadow-xl flex flex-col justify-between" data-persona="business">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950 text-brand-emerald border border-brand-emerald/30">
-                <i class="fa-solid fa-sitemap mr-1"></i> Academic Operations
-              </span>
-              <span class="text-xs font-mono text-slate-400">RGUKT Srikakulam • 2024-Pres.</span>
-            </div>
-
-            <h3 class="text-xl font-heading font-bold text-white group-hover:text-brand-emerald transition">
-              Higher Education Cell & University Exam Logistics Engine
-            </h3>
-
-            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
-              Conceptualized, developed, and scaled the operating framework of RGUKT Srikakulam's Higher Education Cell. Introduced technology-driven scheduling, automated student performance tracking, and direct tie-ups with leading competitive coaching academies.
-            </p>
-
-            <div class="mt-5 space-y-2 text-xs text-slate-300">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-emerald text-xs"></i>
-                <span>Managed end-to-end exam logistics, room allotments, and invigilator rosters for large student cohorts.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-emerald text-xs"></i>
-                <span>Fostered cross-functional synergy between university deans, student bodies, and external academy vendors.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-brand-cardBorder flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-emerald-300">Operations</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-emerald-300">Vendor Management</span>
-              <span class="bg-slate-900 px-2 py-0.5 rounded text-emerald-300">EdTech Tools</span>
-            </div>
-            <button onclick="openProjectModal('hec')" class="text-xs font-semibold text-brand-emerald hover:underline flex items-center gap-1">
-              Framework Specs <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Professional Experience Timeline -->
-  <section id="experience" class="py-16 bg-brand-card/30 border-y border-brand-cardBorder">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center mb-14">
-        <span class="text-xs font-mono uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-          Career Trajectory
-        </span>
-        <h2 class="mt-2 text-3xl font-heading font-bold text-white">Experience & Leadership Journey</h2>
-        <p class="text-brand-muted text-sm">A timeline tracking technical internships, mentorships, and university administration.</p>
-      </div>
-
-      <div class="relative border-l-2 border-slate-700 ml-4 sm:ml-32 space-y-12">
-        
-        <div class="relative pl-6 sm:pl-8 group">
-          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-cyan border-4 border-brand-dark group-hover:scale-125 transition"></div>
-          <div class="hidden sm:block absolute -left-32 top-1 w-24 text-right text-xs font-mono text-brand-cyan font-semibold">
-            Sep '26 - Present
-          </div>
-
-          <div class="bg-brand-card p-6 rounded-2xl border border-brand-cardBorder group-hover:border-brand-cyan/40 transition shadow-md">
-            <div class="sm:hidden text-xs font-mono text-brand-cyan mb-1">Sep 2026 – Present</div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-white">Full-Time VLSI Mentor</h3>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Ugyan Edutech Academy</span>
-            </div>
-            <p class="text-xs text-brand-muted mt-0.5">Semiconductor Training & Industry Upskilling</p>
-
-            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Leading curriculum delivery and mentoring engineering cohorts in digital design, Verilog HDL modeling, and EDA simulation workflows.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Directing hands-on laboratory modules focused on RTL coding, testbench architecture, and functional simulation for core semiconductor roles.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        
-        <!-- Experience 1: Higher Education Cell Developer -->
-        <div class="relative pl-6 sm:pl-8 group">
-          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-emerald border-4 border-brand-dark group-hover:scale-125 transition"></div>
-          <div class="hidden sm:block absolute -left-32 top-1 w-24 text-right text-xs font-mono text-brand-emerald font-semibold">
-            July '24 - Pres.
-          </div>
-
-          <div class="bg-brand-card p-6 rounded-2xl border border-brand-cardBorder group-hover:border-brand-emerald/40 transition shadow-md">
-            <div class="sm:hidden text-xs font-mono text-brand-emerald mb-1">July 2024 – Present</div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-white">Higher Education Cell Developer & Coordinator</h3>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">RGUKT Srikakulam</span>
-            </div>
-            <p class="text-xs text-brand-muted mt-0.5">Srikakulam, Andhra Pradesh</p>
-
-            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-emerald text-xs mt-1"></i>
-                <span>Developed and strengthened the university's Higher Education Cell, guiding students preparing for GATE, higher studies, and technical competitive exams.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-emerald text-xs mt-1"></i>
-                <span>Introduced modern digital toolchains and scheduling procedures to streamline prep tracking and resource dissemination.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-emerald text-xs mt-1"></i>
-                <span>Coordinated logistics for mock and official examinations: paper distribution, seating charts, and volunteer staff management.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Experience 2: VLSI Mentor at Ugyan Edutech -->
-        <div class="relative pl-6 sm:pl-8 group">
-          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-cyan border-4 border-brand-dark group-hover:scale-125 transition"></div>
-          <div class="hidden sm:block absolute -left-32 top-1 w-24 text-right text-xs font-mono text-brand-cyan font-semibold">
-            May '26 - June '26
-          </div>
-
-          <div class="bg-brand-card p-6 rounded-2xl border border-brand-cardBorder group-hover:border-brand-cyan/40 transition shadow-md">
-            <div class="sm:hidden text-xs font-mono text-brand-cyan mb-1">May 2026 – June 2026</div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-white">VLSI Mentor - Internship</h3>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Ugyan Edutech Academy</span>
-            </div>
-            <p class="text-xs text-brand-muted mt-0.5">Semiconductor Training & Upskilling</p>
-
-            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Guided engineering cohorts through foundational digital electronics, hardware description languages (Verilog), and EDA workflows.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Simplified complex semiconductor principles, CMOS logic gates, and synthesis methodologies for career-oriented students.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Experience 3: Special Project Intern at IIT Jodhpur -->
-        <div class="relative pl-6 sm:pl-8 group">
-          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-400 border-4 border-brand-dark group-hover:scale-125 transition"></div>
-          <div class="hidden sm:block absolute -left-32 top-1 w-24 text-right text-xs font-mono text-blue-400 font-semibold">
-            Apr '26 - May '26
-          </div>
-
-          <div class="bg-brand-card p-6 rounded-2xl border border-blue-400/40 transition shadow-md">
-            <div class="sm:hidden text-xs font-mono text-blue-400 mb-1">April 2026 – May 2026</div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-white">Special Project Intern – Chip Communication Design</h3>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-blue-950 text-blue-300 border border-blue-800">IIT Jodhpur</span>
-            </div>
-            <p class="text-xs text-brand-muted mt-0.5">Jodhpur, Rajasthan</p>
-
-            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-blue-400 text-xs mt-1"></i>
-                <span>Researched high-speed interchip communication channels and validated communication interfaces across integrated circuits.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-blue-400 text-xs mt-1"></i>
-                <span>Handled hardware constraints, signal integrity minimization, and clock domain synchronization schemes.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Experience 4: Placement Cell Trainee -->
-        <div class="relative pl-6 sm:pl-8 group">
-          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-cyan border-4 border-brand-dark group-hover:scale-125 transition"></div>
-          <div class="hidden sm:block absolute -left-32 top-1 w-24 text-right text-xs font-mono text-brand-cyan font-semibold">
-            Aug '25 - Aug '26
-          </div>
-
-          <div class="bg-brand-card p-6 rounded-2xl border border-brand-cardBorder group-hover:border-brand-cyan/40 transition shadow-md">
-            <div class="sm:hidden text-xs font-mono text-brand-cyan mb-1">Aug 2025 – Aug 2026</div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-white">Placement Cell Trainee</h3>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">RGUKT Srikakulam</span>
-            </div>
-            <p class="text-xs text-brand-muted mt-0.5">Corporate Relations & Campus Recruitment Logistics</p>
-
-            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Organized and executed on-campus recruitment drives, overseeing end-to-end logistics, venue allocation, candidate tracking, and evaluation schedules.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-chevron-right text-brand-cyan text-xs mt-1"></i>
-                <span>Liaised directly with corporate HR leaders and hiring managers, facilitating professional communication, interview operations, and corporate stakeholder relations.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Honors, Awards & Accolades -->
-  <section id="honors" class="py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-mono uppercase text-amber-400 bg-amber-950/60 px-3 py-1 rounded-full border border-amber-400/30">
-          Recognitions & Excellence
-        </span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-heading font-bold text-white">Honors & Accolades</h2>
-        <p class="text-brand-muted text-sm mt-1">National, institutional, and state awards validating academic and scientific performance.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Award 1: INSPIRE MANAK -->
-        <div class="bg-brand-card p-6 rounded-2xl border border-amber-500/30 hover:border-amber-400 transition shadow-lg relative group">
-          <div class="w-12 h-12 rounded-xl bg-amber-950/80 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl mb-4">
-            <i class="fa-solid fa-award"></i>
-          </div>
-          <span class="text-[11px] font-mono text-amber-300">GOVT. OF INDIA (DST)</span>
-          <h3 class="text-lg font-bold text-white mt-1">2nd Rank INSPIRE-MANAK Award</h3>
-          <p class="text-xs text-brand-muted mt-2">Awarded ₹10,000/- cash prize at District Level for innovative Science Project (2020-21) honoring scientific problem-solving.</p>
-        </div>
-
-        <!-- Award 2: CeNSE IISc -->
-        <div class="bg-brand-card p-6 rounded-2xl border border-cyan-500/30 hover:border-brand-cyan transition shadow-lg relative group">
-          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan text-xl mb-4">
-            <i class="fa-solid fa-microscope"></i>
-          </div>
-          <span class="text-[11px] font-mono text-brand-cyan">CeNSE • IISc BANGALORE</span>
-          <h3 class="text-lg font-bold text-white mt-1">Certificate of Distinction</h3>
-          <p class="text-xs text-brand-muted mt-2">Earned Distinction in the CeNSE Summer School on Semiconductor Technology, covering advanced fabrication and device characterization.</p>
-        </div>
-
-        <!-- Award 3: NMMS -->
-        <div class="bg-brand-card p-6 rounded-2xl border border-emerald-500/30 hover:border-brand-emerald transition shadow-lg relative group">
-          <div class="w-12 h-12 rounded-xl bg-emerald-950/80 border border-brand-emerald/40 flex items-center justify-center text-brand-emerald text-xl mb-4">
-            <i class="fa-solid fa-ranking-star"></i>
-          </div>
-          <span class="text-[11px] font-mono text-brand-emerald">NATIONAL SCHOLARSHIP</span>
-          <h3 class="text-lg font-bold text-white mt-1">District First in NMMS (2020)</h3>
-          <p class="text-xs text-brand-muted mt-2">Achieved 1st Rank across the entire district in the prestigious National Means-Cum-Merit Scholarship examination.</p>
-        </div>
-
-        <!-- Award 4: Web3 Hackathon IIIT Nagpur -->
-        <div class="bg-brand-card p-6 rounded-2xl border border-purple-500/30 hover:border-purple-400 transition shadow-lg relative group">
-          <div class="w-12 h-12 rounded-xl bg-purple-950/80 border border-purple-400/40 flex items-center justify-center text-purple-300 text-xl mb-4">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-          <span class="text-[11px] font-mono text-purple-300">IIIT NAGPUR</span>
-          <h3 class="text-lg font-bold text-white mt-1">3rd Rank in Web3 Hackathon</h3>
-          <p class="text-xs text-brand-muted mt-2">Secured 3rd Rank among national collegiate teams in Web3 hackathon focusing on distributed systems and decentralized protocols.</p>
-        </div>
-
-        <!-- Award 5: Kaundinya Educational Trust -->
-        <div class="bg-brand-card p-6 rounded-2xl border border-brand-cardBorder hover:border-brand-cyan/40 transition shadow-lg relative group md:col-span-2 lg:col-span-2">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-amber-300 text-xl shrink-0">
-              <i class="fa-solid fa-medal"></i>
-            </div>
-            <div>
-              <span class="text-[11px] font-mono text-slate-400">3-TIME MERIT RECIPIENT</span>
-              <h3 class="text-lg font-bold text-white mt-0.5">Certificate of Appreciation – Kaundinya Educational Trust</h3>
-              <p class="text-xs text-brand-muted mt-1.5">Conferred with the Certificate of Appreciation on three separate occasions in recognition of sustained academic distinction and intellectual consistency.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Interactive Dual Resume Viewer & Downloader -->
-  <section id="resumes" class="py-16 bg-brand-card/40 border-y border-brand-cardBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-xs font-mono uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-            Official Documentation
-          </span>
-          <h2 class="mt-2 text-3xl font-heading font-bold text-white">Dual Resume Interactive Viewer</h2>
-          <p class="text-brand-muted text-sm">Switch between Sandeep's VLSI Engineering Resume and Business Administration Resume.</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="printResume()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-card hover:bg-slate-800 text-slate-200 border border-brand-cardBorder transition flex items-center gap-1.5">
-            <i class="fa-solid fa-print"></i> Print Active View
-          </button>
-          <button onclick="copyResumeText()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition flex items-center gap-1.5">
-            <i class="fa-regular fa-clipboard"></i> Copy Clean Text
-          </button>
-        </div>
-      </div>
-
-      <!-- Tab Switcher -->
-      <div class="flex border-b border-brand-cardBorder">
-        <button id="resume-tab-vlsi" onclick="switchResumeTab('vlsi')" class="px-6 py-3 text-sm font-semibold border-b-2 border-brand-cyan text-brand-cyan flex items-center gap-2 transition">
-          <i class="fa-solid fa-microchip"></i> VLSI & FPGA Engineering Resume
-        </button>
-        <button id="resume-tab-bba" onclick="switchResumeTab('bba')" class="px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2 transition">
-          <i class="fa-solid fa-briefcase"></i> Business Administration & Operations Resume
-        </button>
-      </div>
-
-      <!-- Resume Printable / Display Frame -->
-      <div id="resume-printable-area" class="mt-6 bg-slate-950 p-6 sm:p-10 rounded-3xl border border-brand-cardBorder shadow-2xl">
-        
-        <!-- Header Info (Shared) -->
-        <div class="border-b border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-2xl sm:text-3xl font-heading font-bold text-white">GOWRAVAM SANDEEP KUMAR</h3>
-            <p class="text-xs sm:text-sm font-mono text-brand-cyan mt-1">RGUKT Srikakulam • Electrical & Electronics Engineering (2024 - 2028)</p>
-          </div>
-          <div class="text-xs text-slate-300 font-mono space-y-1">
-            <p><i class="fa-solid fa-location-dot text-brand-cyan w-4"></i> Madanapalle, Andhra Pradesh</p>
-            <p><i class="fa-solid fa-phone text-brand-emerald w-4"></i> +91 6300354369</p>
-            <p><i class="fa-solid fa-envelope text-blue-400 w-4"></i> sandeepgowravam@gmail.com</p>
-          </div>
-        </div>
-
-        <!-- VLSI RESUME CONTENT -->
-        <div id="resume-content-vlsi" class="mt-8 space-y-6">
-          <div>
-            <h4 class="text-xs font-mono font-bold uppercase text-brand-cyan tracking-wider">PROFILE STATEMENT</h4>
-            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-              Enthusiastic and technically sound candidate passionate about VLSI and FPGA programming. Strong command over Verilog, C, C++, Python, and core digital design concepts. Experienced with Xilinx Vivado suite, Multisim, and MATLAB for design, simulation, and verification. Looking to leverage these skills to contribute to cutting-edge FPGA-based and ASIC development initiatives.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
-            <div>
-              <h4 class="text-xs font-mono font-bold uppercase text-brand-cyan tracking-wider">TECHNICAL SKILLS</h4>
-              <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
-                <li><strong class="text-white">Programming Languages:</strong> Python, C, C++, OOP Concepts</li>
-                <li><strong class="text-white">EDA Tools:</strong> Vivado Suite, Multisim, MATLAB, Simulink, EDA Playground, LT Spice</li>
-                <li><strong class="text-white">Descriptive Languages:</strong> Verilog, MATLAB Programming</li>
-                <li><strong class="text-white">Skilled Protocols:</strong> RISC-V, I2C, UART, SPI, AMBA</li>
-                <li><strong class="text-white">Core Subjects:</strong> Digital & Analog Electronics, Control Systems, Microcontrollers</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="text-xs font-mono font-bold uppercase text-brand-cyan tracking-wider">EDUCATION</h4>
-              <div class="text-xs text-slate-300 mt-2 space-y-2">
-                <div>
-                  <p class="text-white font-semibold">Rajiv Gandhi University of Knowledge Technologies</p>
-                  <p class="text-slate-400">B.Tech in Electrical Electronics Engineering | July '24 – Present</p>
-                </div>
-                <div>
-                  <p class="text-white font-semibold">Rajiv Gandhi University of Knowledge Technologies</p>
-                  <p class="text-slate-400">Pre-University Course in MPC | Dec '22 – May '24</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-slate-800/80">
-            <h4 class="text-xs font-mono font-bold uppercase text-brand-cyan tracking-wider">PROJECTS</h4>
-            <div class="mt-3 space-y-4 text-xs">
-              <div>
-                <span class="text-sm font-bold text-white">Real-Time FPGA-Based AMBA Protocol Development</span>
-                <span class="text-slate-400 block font-mono">Digital System Design, Protocols, Verilog, Vivado</span>
-                <p class="text-slate-300 mt-1">Designed and implemented an AMBA protocol suite tailored for real-time FPGA design. Developed and verified high-performance bus interfaces such as AXI, AHB, or APB ensuring low-latency, deterministic data transfer between on-chip IP cores. Handled HDL modeling and timing closure constraints.</p>
-              </div>
-              <div>
-                <span class="text-sm font-bold text-white">High-Performance 1GB RAM Architecture with 100 MHz Clock</span>
-                <span class="text-slate-400 block font-mono">Digital Electronics, Micro Processors, HDL, Vivado</span>
-                <p class="text-slate-300 mt-1">Designed, modeled, and successfully verified a high-speed, high-density 1GB RAM architecture operating at a 100 MHz clock frequency. Optimized wordline/bitline addressing paths for low-latency operations and managed critical timing constraints for read/write integrity.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-slate-800/80">
-            <h4 class="text-xs font-mono font-bold uppercase text-brand-cyan tracking-wider">EXPERIENCE</h4>
-            <div class="mt-3 space-y-3 text-xs text-slate-300">
-              <div>
-                <p class="text-white font-semibold">Special Project Intern – Chip Communication Design | IIT Jodhpur (Apr '26 – May '26)</p>
-                <p class="text-slate-400">Developed robust Interchip Communication protocols, signal integrity optimization, and chip-to-chip synchronization.</p>
-              </div>
-              <div>
-                <p class="text-white font-semibold">VLSI Mentor | Ugyan Edutech Academy (May '26 – June '26)</p>
-                <p class="text-slate-400">Upskilled students in core VLSI design, Verilog HDL coding, and practical circuit verification modules.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BBA / BUSINESS RESUME CONTENT -->
-        <div id="resume-content-bba" class="mt-8 space-y-6 hidden">
-          <div>
-            <h4 class="text-xs font-mono font-bold uppercase text-brand-emerald tracking-wider">PROFILE STATEMENT</h4>
-            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-              Motivated BBA student with a B.Tech foundation in Electrical and Electronics Engineering, combining analytical thinking with business management skills. Hands-on experience in planning academic programs, coordinating with external academies, and organising examinations at RGUKT Srikakulam. Strong in operations, communication, stakeholder management, and technology adoption.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
-            <div>
-              <h4 class="text-xs font-mono font-bold uppercase text-brand-emerald tracking-wider">CORE SKILLS & DOMAINS</h4>
-              <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
-                <li><strong class="text-white">Management & Operations:</strong> Event & Exam Management, Project Coordination, Scheduling, Resource Allocation</li>
-                <li><strong class="text-white">Business & Analytical:</strong> Business Communication, Stakeholder & Vendor Coordination, Reporting, Budgeting Awareness</li>
-                <li><strong class="text-white">Leadership & Interpersonal:</strong> Team Leadership, Negotiation, Public Speaking, Storytelling</li>
-                <li><strong class="text-white">Strategy & Growth:</strong> Strategic Thinking, Market Research, SWOT Analysis, Business Planning</li>
-                <li><strong class="text-white">Productivity Tools:</strong> Advanced Excel (Pivot tables, formulas), PowerPoint, Google Workspace, XMind</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="text-xs font-mono font-bold uppercase text-brand-emerald tracking-wider">LEADERSHIP EXPERIENCE</h4>
-              <div class="text-xs text-slate-300 mt-2 space-y-2">
-                <div>
-                  <p class="text-white font-semibold">Higher Education Cell Developer & Coordinator</p>
-                  <p class="text-brand-emerald font-mono">RGUKT Srikakulam | July '24 – Present</p>
-                  <p class="text-slate-400 mt-1">Strengthened the cell by introducing technology tools for student training. Coordinated with top external academies and handled on-ground examination logistics smoothly.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-slate-800/80">
-            <h4 class="text-xs font-mono font-bold uppercase text-brand-emerald tracking-wider">KEY STRENGTHS & INTERESTS</h4>
-            <div class="mt-2 text-xs text-slate-300 space-y-1">
-              <p><strong class="text-white">Analytical + Business Mindset:</strong> Engineering problem-solving combined with business management thinking.</p>
-              <p><strong class="text-white">Interests:</strong> Business Strategy, Entrepreneurship, Education Technology, Leadership and Startups.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Interactive Contact & Connect Section -->
-  <section id="contact" class="py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        
-        <!-- Contact Meta & Direct Channels -->
-        <div class="lg:col-span-5 space-y-6">
-          <span class="text-xs font-mono uppercase text-brand-cyan bg-cyan-950/60 px-3 py-1 rounded-full border border-brand-cyan/30">
-            Initiate Connection
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-white">Let's Collaborate on Silicon or Operations</h2>
-          <p class="text-brand-muted text-sm leading-relaxed">
-            Whether you are discussing FPGA design, bus protocol verification, academic partnerships, or operational consulting, reach out directly.
-          </p>
-
-          <div class="space-y-4 pt-4">
-            
-            <!-- Email Box -->
-            <div class="p-4 rounded-2xl bg-brand-card border border-brand-cardBorder flex items-center justify-between group">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div>
-                  <span class="text-[11px] font-mono text-brand-muted block">PRIMARY EMAIL</span>
-                  <span class="text-sm font-semibold text-white">sandeepgowravam@gmail.com</span>
-                </div>
-              </div>
-              <button onclick="copyToClipboard('sandeepgowravam@gmail.com', 'Email Address')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs transition">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-
-            <!-- Phone Box -->
-            <div class="p-4 rounded-2xl bg-brand-card border border-brand-cardBorder flex items-center justify-between group">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-950 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald">
-                  <i class="fa-solid fa-phone"></i>
-                </div>
-                <div>
-                  <span class="text-[11px] font-mono text-brand-muted block">CONTACT NUMBER</span>
-                  <span class="text-sm font-semibold text-white">+91 6300354369</span>
-                </div>
-              </div>
-              <button onclick="copyToClipboard('+916300354369', 'Phone Number')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs transition">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-
-            <!-- Location Box -->
-            <div class="p-4 rounded-2xl bg-brand-card border border-brand-cardBorder flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-rose-400">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div>
-                <span class="text-[11px] font-mono text-brand-muted block">LOCATIONS</span>
-                <span class="text-sm font-semibold text-white">Madanapalle & RGUKT Srikakulam, AP, India</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Interactive Direct Message Dispatcher -->
-        <div class="lg:col-span-7">
-          <div class="bg-brand-card p-8 rounded-3xl border border-brand-cardBorder shadow-2xl relative">
-            <h3 class="text-xl font-heading font-bold text-white mb-2">Send an Instant Message</h3>
-            <p class="text-xs text-brand-muted mb-6">Fills your default email client with formatted parameters directly targeting Mr. Sandeep Kumar.</p>
-
-            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-mono text-slate-300 mb-1">YOUR FULL NAME</label>
-                  <input type="text" id="contact-name" required placeholder="Sowmyanath Gowravam-CEO-GS Enterprises" 
-                         class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-brand-cyan focus:outline-none text-sm text-white transition placeholder-slate-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-mono text-slate-300 mb-1">YOUR EMAIL</label>
-                  <input type="email" id="contact-email" required placeholder="e.g. sowmyanathgowravam@gsfilms.in" 
-                         class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-brand-cyan focus:outline-none text-sm text-white transition placeholder-slate-500" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono text-slate-300 mb-1">TOPIC OF INQUIRY</label>
-                <select id="contact-topic" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-brand-cyan focus:outline-none text-sm text-white transition">
-                  <option value="VLSI & FPGA Engineering Collaboration">VLSI & FPGA Engineering Project Collaboration</option>
-                  <option value="Internship or ASIC/FPGA Opportunity">Internship Opportunity</option>
-                  <option value="Academic Operations & Higher Ed Cell Partnership">Administrative Skill Oppurtunity</option>
-                  <option value="General Professional Inquiry">General Professional Inquiry</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono text-slate-300 mb-1">MESSAGE / PROJECT BRIEF</label>
-                <textarea id="contact-message" rows="4" required placeholder="Hello Mr Gowravam Sandeep Kumar" 
-                          class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-brand-cyan focus:outline-none text-sm text-white transition placeholder-slate-500"></textarea>
-              </div>
-
-              <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-cyan via-slate-200 to-brand-emerald text-black shadow-lg hover:shadow-brand-cyan/20 transition active:scale-[0.99] flex items-center justify-center gap-2">
-                <i class="fa-solid fa-paper-plane"></i> Dispatch Email to Sandeep
-              </button>
-            </form>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Technical Modal for Project Deep Dives -->
-  <div id="tech-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-brand-card w-full max-w-2xl rounded-3xl border border-brand-cyan/40 p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      
-      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-700 transition">
-        ✕
-      </button>
-
-      <div id="modal-content-container">
-        <!-- Injected via JS -->
+      <div role="tabpanel" id="about-next" aria-labelledby="tab-next" hidden>
+        <p>In engineering, I aim to contribute to FPGA prototyping, RTL design verification, ASIC development, and AI-assisted VLSI verification. In operations and business, I look for roles where leadership, execution rigor, and strategic thinking matter.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Interactive Waveform Demonstration Modal -->
-  <div id="waveform-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-brand-card w-full max-w-3xl rounded-3xl border border-brand-cyan/50 p-6 sm:p-8 shadow-2xl relative">
-      <div class="flex items-center justify-between pb-4 border-b border-brand-cardBorder">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-brand-cyan animate-ping"></span>
-          <h3 class="text-lg font-mono font-bold text-white">Interactive AMBA Waveform Simulator</h3>
-        </div>
-        <button onclick="closeWaveformDemo()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-700">
-          ✕
-        </button>
-      </div>
-
-      <div class="mt-4 p-4 bg-black rounded-2xl border border-cyan-900 font-mono text-xs text-brand-cyan">
-        <div class="flex items-center justify-between mb-3 text-slate-400">
-          <span>Clock: 100MHz | Synchronous Bus Protocol Simulation</span>
-          <span id="wave-cycle-counter">Cycle: 08 / 16</span>
-        </div>
-
-        <!-- Simulated Waveforms SVG -->
-        <svg viewBox="0 0 600 160" class="w-full h-auto stroke-current">
-          <!-- CLK -->
-          <text x="5" y="25" fill="#94A3B8" font-size="10">CLK</text>
-          <path d="M 60 25 L 90 25 L 90 10 L 120 10 L 120 25 L 150 25 L 150 10 L 180 10 L 180 25 L 210 25 L 210 10 L 240 10 L 240 25 L 270 25 L 270 10 L 300 10 L 300 25 L 330 25 L 330 10 L 360 10 L 360 25 L 390 25 L 390 10 L 420 10 L 420 25 L 450 25 L 450 10 L 480 10 L 480 25 L 510 25 L 510 10 L 540 10 L 540 25" fill="none" stroke="#00F0FF" stroke-width="2"/>
-
-          <!-- PSEL / VALID -->
-          <text x="5" y="65" fill="#94A3B8" font-size="10">PSEL</text>
-          <path d="M 60 65 L 150 65 L 150 50 L 390 50 L 390 65 L 540 65" fill="none" stroke="#10B981" stroke-width="2"/>
-
-          <!-- PENABLE -->
-          <text x="5" y="105" fill="#94A3B8" font-size="10">PENABLE</text>
-          <path d="M 60 105 L 210 105 L 210 90 L 390 90 L 390 105 L 540 105" fill="none" stroke="#F59E0B" stroke-width="2"/>
-
-          <!-- PREADY -->
-          <text x="5" y="145" fill="#94A3B8" font-size="10">PREADY</text>
-          <path d="M 60 145 L 330 145 L 330 130 L 390 130 L 390 145 L 540 145" fill="none" stroke="#A855F7" stroke-width="2"/>
-        </svg>
-
-        <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-300">
-          <div class="p-2 rounded bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 block font-mono">PHASE</span>
-            <span class="text-brand-cyan font-bold">SETUP & ACCESS</span>
-          </div>
-          <div class="p-2 rounded bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 block font-mono">TRANSFER</span>
-            <span class="text-brand-emerald font-bold">DETERMINISTIC</span>
-          </div>
-          <div class="p-2 rounded bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 block font-mono">LATENCY</span>
-            <span class="text-amber-400 font-bold">2 CLK CYCLES</span>
-          </div>
-          <div class="p-2 rounded bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 block font-mono">TARGET</span>
-            <span class="text-purple-300 font-bold">SLAVE RAM IP</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-4 flex justify-end">
-        <button onclick="closeWaveformDemo()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-brand-cyan text-black">
-          Close Waveform View
-        </button>
-      </div>
-    </div>
+<section id="projects">
+  <div class="sec-head"><span>02 &mdash; PORTFOLIO</span><h2>Featured Projects</h2></div>
+  <p class="intro">Silicon architecture, memory controllers, processors, and FPGA hardware accelerators.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="bus" aria-pressed="false">Buses &amp; Memory</button>
+    <button type="button" data-f="rtl" aria-pressed="false">RTL &amp; Processors</button>
+    <button type="button" data-f="signal" aria-pressed="false">Edge &amp; DSP</button>
+    <button type="button" id="toggle-all">Open all</button>
   </div>
 
-  <!-- Footer -->
-  <footer class="py-10 bg-brand-dark border-t border-brand-cardBorder text-center text-xs text-brand-muted">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan"></span>
-        <span class="font-heading font-semibold text-white">Mr. Gowravam Sandeep Kumar</span>
-        <span>• RGUKT Srikakulam (EEE 2024–2028)</span>
+  <details class="project" data-group="rtl">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-server"></i> 5-Stage Pipelined RISC-V Processor with Hazard Detection</span>
+      <span class="p-meta">Computer Architecture &bull; Verilog, AMD Vivado, Nov '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Developing a modular 5-stage pipelined RISC-V (IF, ID, EX, MEM, WB) processor core in Verilog HDL with integrated hardware hazard detection and data forwarding for FPGA verification in AMD Vivado.</p>
+        <ul><li>Implements stall injection, pipeline register flushing, and branch hazard handling.</li></ul>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> RISC-V, Verilog HDL, RARS, AMD Vivado</p>
       </div>
-
-      <div class="flex items-center gap-4 text-sm">
-        <a href="https://linkedin.com/in/Sandeep-Gowravam" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="mailto:sandeepgowravam@gmail.com" class="hover:text-brand-cyan transition" title="Direct Email"><i class="fa-solid fa-envelope"></i></a>
-        <a href="tel:+916300354369" class="hover:text-brand-emerald transition" title="Phone Call"><i class="fa-solid fa-phone"></i></a>
+      <div>
+        <dl><div><dt>Stages</dt><dd>IF / ID / EX / MEM / WB</dd></div><div><dt>Hazard Unit</dt><dd>Hardware Detection &amp; Stall</dd></div><div><dt>Target</dt><dd>AMD Vivado FPGA</dd></div></dl>
       </div>
-
-      <p class="font-mono text-[11px]">Engineered with Silicon Precision & Management Rigor</p>
     </div>
-  </footer>
+  </details>
 
-  <!-- External Application Logic -->
-  <script src="./script.js"></script>
+  <details class="project" data-group="bus">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-network-wired"></i> Real-Time FPGA-Based AMBA Protocol Suite</span>
+      <span class="p-meta">VLSI System Design &bull; Vivado, Verilog HDL, May '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Designed and implemented an AMBA protocol suite—including ASB, AXI4-Lite, AHB-Lite, and APB3—tailored for real-time FPGA operation and deterministic on-chip IP communication.</p>
+        <ul><li>Documented the AMBA ASB protocol implementation in an IEEE-standard manuscript format.</li></ul>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> AMBA ASB / AXI / AHB / APB, SoC Interconnect</p>
+      </div>
+      <div>
+        <dl><div><dt>Protocols</dt><dd>ASB, AXI4-Lite, AHB-Lite, APB3</dd></div><div><dt>Target FPGA</dt><dd>AMD Xilinx Artix-7</dd></div><div><dt>Arbitration</dt><dd>Round-Robin &amp; Fixed Priority</dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="bus">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-memory"></i> 1 GiB Byte-Addressable RAM Architecture</span>
+      <span class="p-meta">High-Speed Memory &bull; Verilog HDL, GitHub, Dec '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Designed and verified a 1 GiB byte-addressable RAM module in Verilog HDL engineered for a 100 MHz operating clock.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> Verilog HDL, Memory Matrix, AMD Vivado</p>
+      </div>
+      <div>
+        <dl><div><dt>Capacity</dt><dd>1 GiB Byte-Addressable</dd></div><div><dt>Clock</dt><dd>100 MHz Verified</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/sandeep-gowravam/1_GB_RAM_Design" target="_blank" rel="noopener">1_GB_RAM_Design</a></dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="bus">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-hard-drive"></i> Parametric Non-Volatile Flash Memory Controller</span>
+      <span class="p-meta">Memory Systems &bull; Verilog HDL, IEEE Report, Oct '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Architected a synchronous Flash memory controller in Verilog modeling <code>8'hFF</code> pre-charging, asymmetric latencies, bitwise-AND illegal-flip protection, and 32-byte sector-bounded page erase. Authored an 8-page IEEE-standard technical report.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> FSM Design, Microarchitecture, Flash Memory</p>
+      </div>
+      <div>
+        <dl><div><dt>Pre-Charge</dt><dd>8'hFF Modeling</dd></div><div><dt>Erase Unit</dt><dd>32-Byte Sector-Bounded Page</dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="rtl">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-shield"></i> Hierarchical Modular Watchdog Timer (WDT)</span>
+      <span class="p-meta">RTL Reliability &bull; Verilog, Vivado, GitHub, Dec '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Three-stage synthesizable watchdog timer (synchronizer/edge detector, down-counter, reset pulse generator) verified with a five-phase Vivado testbench.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> FSM, Synchronizer, Verilog HDL, Vivado</p>
+      </div>
+      <div>
+        <dl><div><dt>GitHub</dt><dd><a href="https://github.com/sandeep-gowravam/Watch_Dog_Timer" target="_blank" rel="noopener">Watch_Dog_Timer</a></dd></div><div><dt>Verification</dt><dd>5-Phase Vivado Testbench</dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="rtl">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-code-compare"></i> Gate-Level 4-Bit Comparator</span>
+      <span class="p-meta">Digital Logic &bull; Verilog HDL, GitHub, Dec '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Gate-level 4-bit digital magnitude comparator in Verilog HDL built using structural primitives.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> Structural Verilog, Gate-Level Modeling</p>
+      </div>
+      <div>
+        <dl><div><dt>GitHub</dt><dd><a href="https://github.com/sandeep-gowravam/4_bit_comparator" target="_blank" rel="noopener">4_bit_comparator</a></dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="signal">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-camera"></i> FPGA Hardware Accelerator for Image Processing</span>
+      <span class="p-meta">Edge Vision &bull; Verilog, Vivado, Python, Aug '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Pipelined streaming RTL image processing pipeline with line buffers, 2D spatial convolution cores, thresholding, and Python hex-stream co-simulation (<code>$readmemh</code> / <code>$fwrite</code>).</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> Convolution, Line Buffers, Python Co-Sim, Vivado</p>
+      </div>
+      <div>
+        <dl><div><dt>Metrics</dt><dd>LUT / FF / BRAM Optimized</dd></div><div><dt>Date</dt><dd>August 2026</dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="signal">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-heart-pulse"></i> Real-Time ECG Arrhythmia Classifier Hardware Pipeline</span>
+      <span class="p-meta">Biomedical DSP &bull; MATLAB, Verilog RTL, Oct '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Modeled the Pan-Tompkins QRS detection algorithm in fixed-point MATLAB, tuning filter coefficients for minimal hardware area and translating the digital filter pipeline into synthesized Verilog RTL.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> DSP, Fixed-Point, Pan-Tompkins, Verilog RTL</p>
+      </div>
+      <div>
+        <dl><div><dt>Tools</dt><dd>MATLAB &bull; Verilog RTL</dd></div><div><dt>Date</dt><dd>October 2026</dd></div></dl>
+      </div>
+    </div>
+  </details>
+
+  <details class="project" data-group="bus">
+    <summary>
+      <span class="p-title"><i class="fa-solid fa-microchip"></i> Robust Interchip Communication &amp; Synchronization Interface</span>
+      <span class="p-meta">Research Internship &bull; IIT Jodhpur, Apr–May '26</span>
+    </summary>
+    <div class="p-body">
+      <div>
+        <p>Researched and implemented high-speed interchip communication protocols during project tenure at IIT Jodhpur, focusing on signal integrity optimization and cross-chip clock synchronization.</p>
+        <p class="tools"><i class="fa-solid fa-wrench"></i> Interchip Comms, Signal Integrity, IIT Jodhpur</p>
+      </div>
+      <div>
+        <dl><div><dt>Institution</dt><dd>IIT Jodhpur</dd></div><div><dt>Duration</dt><dd>Apr – May 2026</dd></div></dl>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><span>03 &mdash; CAPABILITIES</span><h2>Skills Matrix</h2></div>
+  <p class="intro">Filter across hardware protocols, EDA suites, languages, and operations.</p>
+  <div class="filters" role="group" aria-label="Skill category">
+    <button type="button" data-s="all" aria-pressed="true">All</button>
+    <button type="button" data-s="vlsi" aria-pressed="false">VLSI &amp; Hardware</button>
+    <button type="button" data-s="eda" aria-pressed="false">EDA Tools</button>
+    <button type="button" data-s="prog" aria-pressed="false">Languages</button>
+    <button type="button" data-s="ops" aria-pressed="false">Operations</button>
+    <button type="button" data-s="lead" aria-pressed="false">Strategy</button>
+  </div>
+  <div class="matrix">
+    <article class="skill box" data-cat="vlsi"><small>PROTOCOLS</small><h3>AMBA &amp; Embedded Buses</h3><p>Specification modeling, master/slave handshakes, and low-latency interconnects.</p><ul class="tags"><li>AXI / AHB / APB / ASB</li><li>RISC-V</li><li>I2C</li><li>UART</li><li>SPI</li><li>Flash Controllers</li><li>SRAM</li></ul></article>
+    <article class="skill box" data-cat="eda"><small>EDA SUITE</small><h3>Digital &amp; Analog Simulation</h3><p>Synthesis, functional verification, schematic capture, and circuit debug.</p><ul class="tags"><li>AMD Xilinx Vivado</li><li>NI Multisim</li><li>MATLAB &amp; Simulink</li><li>LTspice</li><li>ModelSim</li><li>RARS</li><li>EMU8086</li></ul></article>
+    <article class="skill box" data-cat="prog"><small>LANGUAGES</small><h3>HDLs &amp; Software Stack</h3><p>Synthesizable RTL, assembly, data scripts, and web portals.</p><ul class="tags"><li>Verilog HDL</li><li>SystemVerilog</li><li>VHDL</li><li>C / C++</li><li>Python / Streamlit</li><li>Java</li><li>RISC-V / 8086 ASM</li><li>HTML / CSS / JS</li></ul></article>
+    <article class="skill box" data-cat="ops"><small>OPERATIONS</small><h3>Program &amp; Exam Management</h3><p>University-scale execution, invigilation rosters, and vendor coordination.</p><ul class="tags"><li>Exam Scheduling</li><li>Stakeholder Liaising</li><li>Process Improvement</li><li>Resource Allocation</li><li>Event Management</li></ul></article>
+    <article class="skill box" data-cat="lead"><small>STRATEGY</small><h3>Business &amp; Market Analysis</h3><p>Framework-driven planning, policy research, and executive reporting.</p><ul class="tags"><li>SWOT Analysis</li><li>Strategic Thinking</li><li>Market Research</li><li>Business Planning</li><li>Budgeting Basics</li></ul></article>
+    <article class="skill box" data-cat="vlsi"><small>VERIFICATION</small><h3>Core VLSI Competencies</h3><p>Architecture-to-FPGA flow and IEEE-standard technical documentation.</p><ul class="tags"><li>RTL Architecture</li><li>FSM Synthesis</li><li>Logic Verification</li><li>Static Timing Analysis</li><li>FPGA Prototyping</li></ul></article>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="sec-head"><span>04 &mdash; EXPERIENCE</span><h2>Experience &amp; Leadership Timeline</h2></div>
+  <p class="intro">Chronological record of technical internships, mentoring roles, and university leadership.</p>
+  <ol class="timeline">
+    <li class="now">
+      <p class="when">Present</p>
+      <div class="tl-card box">
+        <span class="tl-badge active">ACTIVE ROLE</span>
+        <h3>Research &amp; Analysis Intern</h3>
+        <p class="org"><i class="fa-solid fa-building-columns"></i> MLA Office, Palasa, Andhra Pradesh</p>
+        <ul>
+          <li>Researching local public issues and constituency matters to support informed administrative action.</li>
+          <li>Collecting and analyzing field data, then summarizing findings into concise executive briefs and reports.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="now">
+      <p class="when">July 2024 – Present</p>
+      <div class="tl-card box">
+        <span class="tl-badge active">ACTIVE ROLE</span>
+        <h3>Student Lead Coordinator – HEC &amp; CEC</h3>
+        <p class="org"><i class="fa-solid fa-graduation-cap"></i> RGUKT Srikakulam, Andhra Pradesh</p>
+        <ul>
+          <li>Developed and scaled the Higher Education Cell (HEC) and Competitive Exam Cell (CEC) supporting GATE, IAS, and higher-studies aspirants.</li>
+          <li>Introduced digital scheduling workflows and launched the online assessment portal at <strong>hec-cec.vercel.app</strong>.</li>
+          <li>Coordinated study room allocations, external partner collaborations, seating charts, and invigilation rosters.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <p class="when">May 2026 – Sep 2026</p>
+      <div class="tl-card box">
+        <span class="tl-badge">COMPLETED</span>
+        <h3>Full-Time VLSI Mentor</h3>
+        <p class="org"><i class="fa-solid fa-microchip"></i> Ugyan Edutech Pvt. Ltd. &bull; Semiconductor Training</p>
+        <ul>
+          <li>Led curriculum delivery and mentored engineering cohorts in digital design, Verilog HDL modeling, and EDA simulation workflows.</li>
+          <li>Directed hands-on laboratory modules focused on RTL coding, testbench architecture, and functional verification.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <p class="when">May 2026 – June 2026</p>
+      <div class="tl-card box">
+        <span class="tl-badge">COMPLETED</span>
+        <h3>VLSI Mentor – Internship</h3>
+        <p class="org"><i class="fa-solid fa-laptop-code"></i> Ugyan Edutech Academy &bull; Remote</p>
+        <ul>
+          <li>Simplified CMOS logic gates, digital electronics, and synthesis methodologies for engineering students.</li>
+          <li>Conducted structured labs on testbench development and behavioral debugging in AMD Vivado.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <p class="when">April 2026 – May 2026</p>
+      <div class="tl-card box">
+        <span class="tl-badge">COMPLETED</span>
+        <h3>Special Project Intern – Chip Communication Design</h3>
+        <p class="org"><i class="fa-solid fa-flask"></i> IIT Jodhpur, Rajasthan</p>
+        <ul>
+          <li>Researched high-speed interchip communication protocols, signal integrity optimization, and cross-chip clock synchronization.</li>
+          <li>Modeled and simulated low-latency multi-die interfaces in Verilog HDL with cycle-accurate testbenches alongside MATLAB and Vivado validation.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <p class="when">Aug 2025 – Aug 2026</p>
+      <div class="tl-card box">
+        <span class="tl-badge">COMPLETED</span>
+        <h3>Placement Cell Trainee</h3>
+        <p class="org"><i class="fa-solid fa-users"></i> RGUKT Srikakulam &bull; Corporate Relations</p>
+        <ul>
+          <li>Organized on-campus recruitment drives, managing end-to-end logistics, venue allocation, candidate tracking, and evaluation schedules.</li>
+          <li>Liaised directly with corporate HR leaders and hiring managers to facilitate smooth interview operations.</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="awards">
+  <div class="sec-head"><span>05 &mdash; CREDENTIALS</span><h2>Honors &amp; Certifications</h2></div>
+  <ul class="list">
+    <li><h3><i class="fa-solid fa-trophy gold-icon"></i> 2nd Rank INSPIRE-MANAK Award</h3><p class="org">GOVT. OF INDIA (DST)</p><p>₹10,000/- cash prize at District Level for innovative Science Project (2020–21).</p></li>
+    <li><h3><i class="fa-solid fa-certificate arc-icon"></i> Certificate of Distinction</h3><p class="org">CeNSE &bull; IISc BANGALORE</p><p>Summer School on Semiconductor Technology &amp; nano-device characterization.</p></li>
+    <li><h3><i class="fa-solid fa-ranking-star gold-icon"></i> District First in NMMS (2020)</h3><p class="org">NATIONAL SCHOLARSHIP</p><p>1st Rank across the entire district in the National Means-Cum-Merit Scholarship exam.</p></li>
+    <li><h3><i class="fa-solid fa-cubes arc-icon"></i> 3rd Rank – Web3 Hackathon</h3><p class="org">IIIT NAGPUR</p><p>3rd Rank among national collegiate teams in distributed systems &amp; Web3 protocols.</p></li>
+    <li><h3><i class="fa-solid fa-award gold-icon"></i> Kaundinya Educational Trust (3×)</h3><p class="org">3-TIME MERIT RECIPIENT</p><p>Certificate of Appreciation three times for sustained academic excellence.</p></li>
+  </ul>
+</section>
+
+<section id="resumes">
+  <div class="sec-head"><span>06 &mdash; RESUMES</span><h2>Dual Resume Viewer</h2></div>
+  <p class="intro">Download either PDF directly, or open the interactive box below to view and print my full resumes.</p>
+  <p class="actions">
+    <a class="btn solid" href="G_SANDEEP_KUMAR_RESUME.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Download VLSI PDF</a>
+    <a class="btn gold" href="G_SANDEEP_KUMAR_BBA_RESUME.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Download BBA PDF</a>
+    <button type="button" class="btn" id="print-btn"><i class="fa-solid fa-print"></i> Print Active</button>
+    <button type="button" class="btn" id="copy-resume"><i class="fa-solid fa-copy"></i> Copy Text</button>
+  </p>
+
+  <details class="resume-toggle" id="resume-box">
+    <summary class="resume-toggle-btn">
+      <span><i class="fa-solid fa-file-lines"></i> Click here to view my resume</span>
+      <i class="fa-solid fa-chevron-down r-arrow" aria-hidden="true"></i>
+    </summary>
+
+    <div class="resume-drawer">
+      <div class="filters" role="group" aria-label="Resume version">
+        <button type="button" data-r="vlsi" aria-pressed="true"><i class="fa-solid fa-microchip"></i> VLSI &amp; FPGA Engineering</button>
+        <button type="button" data-r="bba" aria-pressed="false"><i class="fa-solid fa-briefcase"></i> Business &amp; Operations (BBA)</button>
+      </div>
+
+      <div id="resume-printable-area">
+        <h3 class="r-name">Gowravam Sandeep Kumar</h3>
+        <p>Madanapalle, India &bull; +91 6300354369 &bull; sandeepgowravam@gmail.com &bull; LinkedIn: Sandeep Gowravam</p>
+
+        <!-- COMPLETE VLSI & FPGA RESUME -->
+        <div id="resume-content-vlsi">
+          <div>
+            <h4>Profile Statement</h4>
+            <p>Enthusiastic and technically sound engineer passionate about Digital VLSI Design and FPGA acceleration. Strong command over Verilog HDL, C, C++, Python, and core digital logic design. Experienced with the AMD Vivado suite, NI Multisim, and MATLAB for RTL modeling, behavioral simulation, and timing verification.</p>
+          </div>
+
+          <div>
+            <h4>Education</h4>
+            <p><strong>Rajiv Gandhi University of Knowledge Technologies</strong> &mdash; Bachelor of Technology in Electrical and Electronics Engineering (July '24 – Present) | Srikakulam, Andhra Pradesh</p>
+            <p><strong>Rajiv Gandhi University of Knowledge Technologies</strong> &mdash; Pre-University Course (MPC) (December '22 – May '24) | Srikakulam, Andhra Pradesh</p>
+          </div>
+
+          <div>
+            <h4>Technical Skills</h4>
+            <ul>
+              <li><strong>Hardware Description Languages:</strong> Verilog HDL, VHDL</li>
+              <li><strong>EDA Tools &amp; Simulators:</strong> AMD Vivado Design Suite, NI Multisim, MATLAB, Simulink, ModelSim, LTspice, EDA Playground</li>
+              <li><strong>Programming Languages:</strong> Python, C, C++, Shell Scripting, OOP Concepts</li>
+              <li><strong>Protocols &amp; Memory Systems:</strong> AMBA (ASB, AHB, APB), Flash Controllers, SRAM, RISC-V, I2C, SPI, UART</li>
+              <li><strong>Core Competencies:</strong> RTL Architecture, FSM Synthesis, Logic Verification, Static Timing Analysis (STA), FPGA Prototyping</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Experience</h4>
+            <p><strong>Special Project Intern &mdash; IIT Jodhpur</strong> (Apr '26 – May '26 | Jodhpur, Rajasthan)</p>
+            <ul>
+              <li>Modeled and simulated high-speed inter-chip communication interfaces in Verilog HDL for low-latency multi-die data transfer.</li>
+              <li>Handled hardware-level timing constraints and clock synchronization to maintain signal integrity across cycle-accurate testbenches.</li>
+            </ul>
+            <p><strong>VLSI Mentor &mdash; Ugyan Edutech Academy</strong> (May '26 – June '26 | Remote)</p>
+            <ul>
+              <li>Mentored undergraduate students in digital logic design, Verilog HDL modeling, and industry-standard ASIC/FPGA toolchains.</li>
+              <li>Conducted structured lab sessions covering testbench development, logic synthesis, and behavioral debugging in AMD Vivado.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Projects</h4>
+            <p><strong>Parametric Non-Volatile Flash Memory Controller</strong> | Verilog HDL, Microarchitecture, FSM Design, Memory Systems (Oct '26)</p>
+            <ul>
+              <li>Architected an IEEE-compliant synchronous Flash memory controller mapping non-volatile constraints, including default 8'hFF pre-charging and asymmetric read/write/erase latencies.</li>
+              <li>Constructed an FSM-driven active-high command matrix with bitwise-AND filtering logic to eliminate unauthorized 0 &rarr; 1 bit flips and restrict 32-byte page erases without cross-sector leakage.</li>
+            </ul>
+
+            <p><strong>FPGA Hardware Accelerator for Image Processing</strong> | Verilog HDL, AMD Vivado, Python, Edge Acceleration (Aug '26)</p>
+            <ul>
+              <li>Designed a streaming pipelined image accelerator in Verilog HDL incorporating line buffers, 2D spatial convolution cores, and thresholding algorithms for edge computer vision.</li>
+              <li>Built a Python co-simulation workflow translating pixel arrays to hex streams using <code>$readmemh</code>/<code>$fwrite</code>, achieving timing closure and low resource utilization (LUTs/FFs/BRAM).</li>
+            </ul>
+
+            <p><strong>Real-Time FPGA-Based AMBA Protocol Development</strong> | AMBA ASB/AHB/APB, Verilog HDL, AMD Vivado, SoC Design (May '26)</p>
+            <ul>
+              <li>Developed an on-chip AMBA bus interconnect architecture in Verilog HDL to provide low-latency, deterministic arbitration between heterogeneous master and slave IP blocks.</li>
+              <li>Validated bus functional models (BFMs) against address decoding contention and burst transfer cycles through comprehensive Vivado behavioral testbenches.</li>
+            </ul>
+
+            <p><strong>High-Performance 1 GB Synchronous RAM Architecture</strong> | Memory Architecture, Verilog HDL, AMD Vivado, RTL Design (June '26)</p>
+            <ul>
+              <li>Modeled a high-density synchronous RAM architecture operating at 100 MHz, featuring optimized wordline/bitline addressing logic for minimum read/write access cycles.</li>
+              <li>Enforced setup and hold time margins under high-frequency switching conditions, validating zero data corruption across burst operations.</li>
+            </ul>
+
+            <p><strong>Modular Synthesizable Watchdog Timer (WDT)</strong> | Verilog HDL, AMD Vivado, RTL Design, FSM (Dec '26)</p>
+            <ul>
+              <li>Architected a three-stage modular Watchdog Timer in Verilog HDL comprising a synchronizer and edge detector, down-counter, and reset pulse generator integrated into a top-level module.</li>
+              <li>Verified system reliability via a five-phase simulation testbench in AMD Vivado, validating kick-signal synchronization, timeout expiration, reset pulse stretching, and clean recovery without unknown (X) states.</li>
+            </ul>
+
+            <p><strong>Real-Time ECG Arrhythmia Classifier Hardware Pipeline</strong> | MATLAB, Fixed-Point Arithmetic, Verilog RTL, DSP (Oct '26)</p>
+            <ul>
+              <li>Modeled a Pan-Tompkins QRS detection algorithm using fixed-point arithmetic in MATLAB, optimizing filter coefficients for minimal hardware area.</li>
+              <li>Translated the digital filter pipeline into synthesized Verilog RTL, enabling real-time biomedical waveform classification with low gate count.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Workshops &amp; Certifications</h4>
+            <ul>
+              <li><strong>CeNSE Summer School on Semiconductor Technology (IISc Bangalore):</strong> Specialized training in semiconductor physics, cleanroom fabrication processes, and nano-device characterization.</li>
+              <li><strong>IEEE Distinguished Microwave Lecture:</strong> Advanced technical lecture on high-frequency power amplifiers and RF/microwave microelectronics.</li>
+              <li><strong>National Intellectual Property Awareness Mission Training (Govt. of India, DPIIT):</strong> Training by the Office of the Controller General of Patents, Designs &amp; Trade Marks on patenting frameworks and IP protection.</li>
+              <li><strong>Analog Design Challenge (IIT Madras &bull; Shaastra 2026):</strong> Applied analog circuit design methodologies to real-world hardware constraints.</li>
+              <li><strong>RTL-to-GDSII Design Flow Workshop (ChipXpert):</strong> Intensive hands-on training on end-to-end ASIC flow using Cadence EDA tools (synthesis, STA, floorplanning, CTS, routing, and GDSII generation).</li>
+              <li><strong>RTL Design &amp; Functional Verification (The Silicon Sandbox):</strong> 5-day intensive workshop on RTL digital logic modeling, testbench architecture, and functional simulation verification.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Achievements</h4>
+            <ul>
+              <li>Secured 2nd Rank in INSPIRE-MANAK Award (INR 10,000) at District Level, Ministry of Science &amp; Technology, Govt. of India.</li>
+              <li>Awarded Certificate of Distinction in CeNSE Summer School on Semiconductor Technology (IISc Bangalore).</li>
+              <li>Secured 1st Rank in District for National Means-Cum-Merit Scholarship Test (NMMS).</li>
+              <li>Secured 3rd Rank in Web3 Hackathon organized by IIIT Nagpur.</li>
+              <li>Awarded Certificate of Appreciation thrice from Kaundinya Educational Trust for academic excellence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COMPLETE BUSINESS & OPERATIONS (BBA) RESUME -->
+        <div id="resume-content-bba" hidden>
+          <div>
+            <h4>Profile Statement</h4>
+            <p>Motivated BBA student with a B.Tech foundation in Electrical and Electronics Engineering, combining analytical thinking with business management skills. Hands-on experience in planning academic programs, coordinating with external academies, and organising examinations at RGUKT Srikakulam. Strong in operations, communication, stakeholder management and technology adoption. Seeking an opportunity to apply leadership, organisational and problem-solving skills in business, operations or management roles.</p>
+          </div>
+
+          <div>
+            <h4>Core Skills</h4>
+            <ul>
+              <li><strong>Management and Operations:</strong> Event and Exam Management, Project Coordination, Planning and Scheduling, Process Improvement, Resource Allocation</li>
+              <li><strong>Business and Analytical:</strong> Business Communication, Stakeholder and Vendor Coordination, Data Analysis and Reporting, Problem Solving, Decision Making, Basic Financial and Budgeting Awareness</li>
+              <li><strong>Leadership and Interpersonal:</strong> Team Leadership, Negotiation, Public Speaking, Presentation, Professional Networking, Time Management, Adaptability</li>
+              <li><strong>Technology for Business:</strong> Technology Adoption and Digital Tools for Education, Microsoft Office (Excel, Word, PowerPoint), Python (Basics for Data Work), Shell Scripting Basics</li>
+              <li><strong>Domain Foundations:</strong> Principles of Management, Organisational Behaviour, Marketing Basics, Entrepreneurship, Business Ethics, Economics Fundamentals</li>
+              <li><strong>Strategy and Growth:</strong> Strategic Thinking, Market and Competitor Research, SWOT Analysis, Business Planning, Digital Marketing Basics, Customer and Stakeholder Engagement</li>
+              <li><strong>Tools and Productivity:</strong> Advanced Excel (Pivot Tables, Charts, Formulas), PowerPoint Storytelling, MS Word, Google Workspace, Xmind Planning, Report Writing</li>
+              <li><strong>Soft Skills:</strong> Critical Thinking, Analytical Mindset, Teamwork, Collaboration, Training and Mentoring, Quick Learner, Ownership and Accountability</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Education</h4>
+            <p><strong>Rajiv Gandhi University of Knowledge Technologies</strong> &mdash; Bachelor of Technology in Electrical Electronics Engineering (July '24 – Present) | Srikakulam, Andhra Pradesh</p>
+            <p><strong>Rajiv Gandhi University of Knowledge Technologies</strong> &mdash; Pre University Course in MPC (December '22 – May '24) | Srikakulam, Andhra Pradesh</p>
+          </div>
+
+          <div>
+            <h4>Experience</h4>
+            <p><strong>Higher Education Cell Developer &mdash; Higher Education Cell, RGUKT Srikakulam</strong></p>
+            <ul>
+              <li>Developed and strengthened the Higher Education Cell, helping students prepare for higher studies and competitive exams.</li>
+              <li>Introduced new technology-based tools and methods to improve student preparation and make the process more efficient.</li>
+              <li>Communicated and coordinated with coaching academies and external institutions to arrange training support and resources for students.</li>
+              <li>Organised and managed examinations, handling scheduling, logistics, participant coordination and smooth on-ground execution.</li>
+              <li>Worked with students, faculty and academy representatives, building communication, planning and team management skills.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Achievements</h4>
+            <ul>
+              <li>Won 2nd Rank INSPIRE-MANAK Award (₹10,000/-) at District Level, Govt. of India for Science Project (2020–21).</li>
+              <li>District first in National Means-Cum-Merit Scholarship Test (NMMS), 2020.</li>
+              <li>Secured 3rd Rank in Web3 Hackathon organised by IIIT Nagpur.</li>
+              <li>Received Certificate of Distinction in CeNSE Summer School on Semiconductor Technology.</li>
+              <li>Received Certificate of Appreciation from Kaundinya Educational Trust thrice for academic excellence.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Key Strengths</h4>
+            <ul>
+              <li><strong>Analytical + Business Mindset:</strong> Engineering problem solving combined with management thinking</li>
+              <li><strong>Proven Organiser:</strong> Experience planning programs, coordinating partners and running examinations</li>
+              <li><strong>Communicator and Mentor:</strong> Comfortable explaining ideas, leading groups and guiding learners</li>
+              <li><strong>Technology Adopter:</strong> Quick to bring digital tools into processes to save time and improve results</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Interests</h4>
+            <p>Business Strategy, Entrepreneurship, Education Technology, Leadership and Public Speaking, Startups and Innovation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="contact">
+  <div class="sec-head"><span>07 &mdash; CONTACT</span><h2>Get in Touch</h2></div>
+  <div class="contact">
+    <div>
+      <ul class="channels">
+        <li class="box"><a href="mailto:sandeepgowravam@gmail.com"><i class="fa-solid fa-envelope ch-icon"></i><div><small>EMAIL</small>sandeepgowravam@gmail.com</div></a><button type="button" data-copy="sandeepgowravam@gmail.com" data-label="Email"><i class="fa-solid fa-copy"></i></button></li>
+        <li class="box"><a href="tel:+916300354369"><i class="fa-solid fa-phone ch-icon"></i><div><small>PHONE</small>+91 6300354369</div></a><button type="button" data-copy="+916300354369" data-label="Phone"><i class="fa-solid fa-copy"></i></button></li>
+        <li class="box"><a href="https://linkedin.com/in/Sandeep-Gowravam" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin ch-icon"></i><div><small>LINKEDIN</small>Sandeep-Gowravam</div></a></li>
+        <li class="box"><a href="https://github.com/sandeep-gowravam" target="_blank" rel="noopener"><i class="fa-brands fa-github ch-icon"></i><div><small>GITHUB</small>sandeep-gowravam</div></a></li>
+        <li class="box"><div class="ch-wrap"><i class="fa-solid fa-location-dot ch-icon"></i><div><small>LOCATION</small>Madanapalle &amp; RGUKT Srikakulam, AP</div></div></li>
+      </ul>
+      <button type="button" class="btn" id="copy-bio"><i class="fa-solid fa-id-card"></i> Copy Short Bio</button>
+    </div>
+    <form id="contact-form" class="box">
+      <h3><i class="fa-solid fa-paper-plane"></i> Send a Message</h3>
+      <fieldset>
+        <legend>Topic</legend>
+        <div class="chips">
+          <label><input type="radio" name="topic" value="VLSI &amp; FPGA Collaboration" checked><span>Chip Project</span></label>
+          <label><input type="radio" name="topic" value="Internship Opportunity"><span>Internship</span></label>
+          <label><input type="radio" name="topic" value="Operations Role"><span>Operations</span></label>
+          <label><input type="radio" name="topic" value="General Inquiry"><span>General</span></label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <label>Your Name<input id="contact-name" required placeholder="Name / Organization"></label>
+        <label>Your Email<input id="contact-email" type="email" required placeholder="you@domain.com"></label>
+      </div>
+      <label>Message<textarea id="contact-message" rows="4" maxlength="600" required placeholder="Hello Sandeep,"></textarea></label>
+      <small id="count">0 / 600</small>
+      <button class="btn solid"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="legal">
+    <p>&copy; <span id="year">2026</span> Gowravam Sandeep Kumar &bull; RGUKT Srikakulam (EEE 2024–2028)</p>
+    <button type="button" id="replay-intro"><i class="fa-solid fa-rotate-right"></i> Replay Intro</button>
+  </div>
+</footer>
+
+<button type="button" id="to-top" class="btn" hidden><i class="fa-solid fa-arrow-up"></i> Top</button>
+<p id="toast" role="status"></p>
+<script src="script.js"></script>
 </body>
 </html>
